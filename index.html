@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrimePath Delivery</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{color:white;overflow-x:hidden}
+video{position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:-2;}
+.overlay{position:fixed;width:100%;height:100%;background:rgba(0,0,0,0.65);z-index:-1;}
+.section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;}
+h1{font-size:50px;font-weight:900}
+h2{color:#fbbf24;margin:10px 0}
+p{font-size:18px;margin:5px 0}
+.bar{background:rgba(255,255,255,0.1);padding:12px;margin:6px;border-radius:10px;width:80%;}
+.btn{margin-top:20px;padding:15px 35px;border:none;border-radius:12px;background:linear-gradient(135deg,#f59e0b,#f97316);color:white;font-size:18px;cursor:pointer;transition:0.3s;}
+.btn:hover{transform:scale(1.1);box-shadow:0 0 20px orange;}
+.fade{opacity:0;transform:translateY(30px);transition:1s;}
+.fade.show{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+<video autoplay muted loop playsinline>
+<source src="https://cdn.coverr.co/videos/coverr-yellow-school-bus-driving-1600/1080p.mp4" type="video/mp4">
+</video>
+<div class="overlay"></div>
+
+<div class="section fade">
+<h1>PRIMEPATH DELIVERY</h1>
+<h2>NOW HIRING SCHOOL BUS DRIVERS</h2>
+<p><b>EARN UP TO $45/HR</b></p>
+<a href="apply.html"><button class="btn">Apply Now</button></a>
+</div>
+
+<div class="section fade">
+<h2>WHY JOIN US</h2>
+<p>✔ No experience required</p>
+<p>✔ Paid training provided</p>
+<p>✔ Flexible schedules</p>
+<p>✔ Weekly pay</p>
+</div>
+
+<div class="section fade">
+<div class="bar">🔥 Up to $45/hr</div>
+<div class="bar">📍 Multiple States Hiring</div>
+<div class="bar">🎓 Paid Training</div>
+</div>
+
+<div class="section fade">
+<h2>START YOUR CAREER TODAY</h2>
+<a href="apply.html"><button class="btn">Apply Now – Start This Week</button></a>
+</div>
+
+<script>
+const elements=document.querySelectorAll('.fade');
+function show(){
+elements.forEach(el=>{
+if(el.getBoundingClientRect().top < window.innerHeight-100){
+el.classList.add('show');
+}
+});
+}
+window.addEventListener('scroll',show);
+show();
+</script>
+
+</body>
+</html>
